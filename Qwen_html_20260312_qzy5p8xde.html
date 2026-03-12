@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>همس | مساحة آمنة للفضفضة</title>
+    <style>
+        :root {
+            --primary-color: #6c5ce7;
+            --bg-color: #f0f3f5;
+            --card-bg: #ffffff;
+            --text-color: #2d3436;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* خلفية هادئة مع تدرج لوني */
+            background: linear-gradient(135deg, #a8c0ff 0%, #d4b8e8 100%);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            max-width: 700px;
+            width: 100%;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .motivational-quote {
+            font-size: 1.8rem;
+            color: #6c5ce7;
+            font-weight: bold;
+            margin: 20px 0;
+            padding: 15px;
+            border-right: 4px solid var(--primary-color);
+            background: rgba(108, 92, 231, 0.1);
+            border-radius: 8px;
+        }
+
+        p.subtitle {
+            color: #636e72;
+            max-width: 600px;
+            line-height: 1.6;
+            margin: 0 auto;
+        }
+
+        .input-area {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            width: 100%;
+            max-width: 600px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        textarea {
+            width: 90%;
+            height: 100px;
+            padding: 15px;
+            border: 2px solid #dfe6e9;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            resize: none;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        textarea:focus {
+            border-color: var(--primary-color);
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            background-color: #5b4cc4;
+        }
+
+        .messages-container {
+            width: 100%;
+            max-width: 800px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .message-card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+            position: relative;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .message-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            color: #2d3436;
+        }
+
+        .message-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            color: #b2bec3;
+            border-top: 1px solid #f1f2f6;
+            padding-top: 10px;
+        }
+
+        .support-btn {
+            background: none;
+            color: #b2bec3;
+            border: 1px solid #dfe6e9;
+            padding: 5px 10px;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .support-btn:hover {
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* تأثير بسيط للخلفية */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .motivational-quote {
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>همس</h1>
+        
+        <!-- الجملة التحفيزية -->
+        <div class="motivational-quote">
+            ✨ طالما تتنفس حاول ✨
+        </div>
+        
+        <p class="subtitle">مساحة آمنة لتفريغ ما بداخلك. اكتب ما تشعر به بشكل مجهول، وشارك الآخرين مشاعرك لتدرك أنك لست وحدك.</p>
+    </header>
+
+    <div class="input-area">
+        <textarea id="messageInput" placeholder="اكتب ما يجول بخاطرك هنا... (سيتم نشره بدون اسم)"></textarea>
+        <br>
+        <button onclick="addMessage()">نشر الرسالة</button>
+    </div>
+
+    <div class="messages-container" id="messagesList">
+        <!-- هنا ستظهر الرسائل -->
+    </div>
+
+    <script>
+        // رسائل تجريبية للبدء
+        const initialMessages = [
+            { text: "أشعر اليوم بالوحدة رغم وجود الكثير من الناس حولي.", likes: 12 },
+            { text: "أخيراً نجحت في اجتياز الامتحان، أشعر بسعادة كبيرة!", likes: 45 },
+            { text: "أشتاق لوالدي كثيراً، لم يعد بجانبنا.", likes: 30 }
+        ];
+
+        const messagesList = document.getElementById('messagesList');
+        const messageInput = document.getElementById('messageInput');
+
+        // دالة لعرض الرسائل
+        function renderMessages() {
+            messagesList.innerHTML = '';
+            initialMessages.forEach((msg, index) => {
+                createMessageCard(msg.text, msg.likes);
+            });
+        }
+
+        // دالة لإنشاء بطاقة الرسالة
+        function createMessageCard(text, likes) {
+            const card = document.createElement('div');
+            card.className = 'message-card';
+            card.innerHTML = `
+                <div class="message-text">${text}</div>
+                <div class="message-footer">
+                    <span>منذ لحظات</span>
+                    <button class="support-btn" onclick="this.innerText = 'أنا معك ❤️'">أنا معك (${likes})</button>
+                </div>
+            `;
+            messagesList.prepend(card);
+        }
+
+        // دالة إضافة رسالة جديدة
+        function addMessage() {
+            const text = messageInput.value.trim();
+            if (text === "") {
+                alert("الرجاء كتابة شيء ما قبل النشر");
+                return;
+            }
+
+            initialMessages.push({ text: text, likes: 0 });
+            createMessageCard(text, 0);
+            messageInput.value = "";
+        }
+
+        renderMessages();
+    </script>
+</body>
+</html>
